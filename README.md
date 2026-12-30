@@ -1,6 +1,6 @@
 # Плагины Атласа
 
-[План по версиям](https://github.com/orgs/washka20-atlas/projects/1/views/1) · [Задачи по компонентам](https://github.com/orgs/washka20-atlas/projects/1/views/9) · [Каталог плагинов](https://github.com/orgs/washka20-atlas/projects/1/views/8)
+[План по версиям](https://github.com/orgs/washka20-atlas/projects/1/views/1) · [Задачи по компонентам](https://github.com/orgs/washka20-atlas/projects/1/views/9) · [Каталог плагинов](https://github.com/orgs/washka20-atlas/projects/1/views/8) · [Создать задачу](https://github.com/washka20-atlas/atlas/issues/new?title=%5B%D0%9F%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%D1%8B%5D%20)
 
 Здесь собраны исходники трёх панелей [Атласа](https://github.com/washka20-atlas/atlas) и описания девяти служб. Панель «Сведения о выделении» и пример для разработчиков находятся в [atlas-plugin-sdk](https://github.com/washka20-atlas/atlas-plugin-sdk).
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Создать задачу в Атласе
+    url: https://github.com/washka20-atlas/atlas/issues/new?title=%5B%D0%9F%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%D1%8B%5D%20
+    about: Задачи для плагинов попадут в общую очередь Атласа.

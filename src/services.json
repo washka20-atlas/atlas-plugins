@@ -1,0 +1,11 @@
+{
+  "discussions": { "name": "Обсуждения", "version": "0.1.0" },
+  "tasks": { "name": "Задачи", "version": "0.1.0" },
+  "assistants": { "name": "Ассистенты", "version": "0.1.0" },
+  "backups": { "name": "Резервные копии", "version": "0.1.0" },
+  "notifications": { "name": "Уведомления", "version": "0.1.0" },
+  "tools": { "name": "Инструменты", "version": "0.1.0" },
+  "lessons": { "name": "Уроки", "version": "0.1.0" },
+  "diagnostics": { "name": "Диагностика", "version": "0.1.0" },
+  "team": { "name": "Командная работа", "version": "0.1.0" }
+}

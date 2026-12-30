@@ -1,0 +1,11 @@
+{
+  "id": "atlas.canvas",
+  "name": "Canvas",
+  "version": "0.1.0",
+  "api": 1,
+  "dataVersion": 1,
+  "permissions": ["canvas.control"],
+  "dependencies": [],
+  "commands": [{"id":"atlas.canvas.open","title":"Открыть холст"}],
+  "panel": "canvas"
+}

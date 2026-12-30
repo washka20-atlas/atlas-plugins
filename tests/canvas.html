@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+body { margin: 0 }
+#stage { width: 100%; height: 300px; margin-top: 40px; container-type: inline-size }
+.controls { display: flex; gap: 2px }
+.controls button { min-width: 32px; min-height: 32px }
+.controls output { width: 41px }
+.ico { height: 16px; width: 16px }
+</style>
+<main id="stage">
+  <div class="controls"><div id="atlasCanvasPanel"></div></div>
+  <input id="wheelZoom" type="checkbox">
+</main>
+</html>

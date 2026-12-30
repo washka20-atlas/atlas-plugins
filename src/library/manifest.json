@@ -1,0 +1,11 @@
+{
+  "id": "atlas.library",
+  "name": "Библиотека",
+  "version": "0.1.0",
+  "api": 1,
+  "dataVersion": 1,
+  "permissions": ["library.read"],
+  "dependencies": [],
+  "commands": [{"id":"atlas.library.open","title":"Открыть библиотеку"}],
+  "panel": "library"
+}

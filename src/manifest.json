@@ -1,0 +1,11 @@
+{
+  "id": "atlas.artifacts",
+  "name": "Артефакты",
+  "version": "0.1.1",
+  "api": 1,
+  "dataVersion": 1,
+  "permissions": ["document.read"],
+  "dependencies": [],
+  "commands": [{ "id": "atlas.artifacts.open", "title": "Открыть артефакты" }],
+  "panel": "document"
+}

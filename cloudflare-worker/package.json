@@ -1,0 +1,17 @@
+{
+  "name": "@washka20-atlas/cloudflare-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node dev.mjs",
+    "tickets": "node tickets.mjs",
+    "test": "node --test --test-timeout=15000 relay.test.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261217.1",
+    "wrangler": "4.177.0",
+    "ws": "8.23.4"
+  }
+}

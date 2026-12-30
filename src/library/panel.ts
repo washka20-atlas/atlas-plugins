@@ -1,11 +1,9 @@
 import { createApp, h, shallowRef } from 'vue'
+import { createPanel } from '@washka20-atlas/atlas-plugin-sdk/panel'
 import Library from './Library.vue'
 import { orderedIds, state, type Filter, type LibraryState } from './contract.ts'
 
-const controller = new AbortController()
-const { signal } = controller
 const current = shallowRef<LibraryState>()
-let mounted = false
 let trashFilter: Filter = 'all'
 
 function payload(event: Event): unknown {
@@ -26,33 +24,32 @@ const app = createApp(() => h(Library, {
   },
 }))
 
-window.atlasReceive = (input: unknown): boolean => {
-  if (signal.aborted) return false
-  const result = state.safeParse(input)
-  if (!result.success) return false
-  current.value = result.data
-  trashFilter = result.data.filter
-  return true
-}
-window.atlasDispose = () => {
-  if (signal.aborted) return
-  controller.abort()
-  if (mounted) app.unmount()
-  current.value = undefined
-}
+const panel = createPanel({
+  schema: state,
+  receive(value) {
+    current.value = value
+    trashFilter = value.filter
+  },
+  mount(root, { signal, onCleanup }) {
+    document.addEventListener('atlas-library-state', e => panel.receive(payload(e)), { signal })
+    document.addEventListener('atlas-library-query', e => {
+      const ids = orderedIds(payload(e), trashFilter)
+      if (ids) document.dispatchEvent(new CustomEvent('atlas-library-results', { detail: JSON.stringify(ids) }))
+    }, { signal })
+    root.dataset.noI18n = ''
+    app.mount(root)
+    onCleanup(() => app.unmount())
+    send({ type: 'ready' })
+  },
+})
+const { signal } = panel
+panel.onCleanup(() => { current.value = undefined })
+window.atlasReceive = panel.receive
+window.atlasDispose = panel.dispose
+
 function mount(): void {
-  if (mounted || signal.aborted) return
   const root = document.getElementById('atlasLibraryPanel') ?? (!document.getElementById('library') && document.getElementById('panel'))
-  if (!root) return
-  mounted = true
-  document.addEventListener('atlas-library-state', e => window.atlasReceive(payload(e)), { signal })
-  document.addEventListener('atlas-library-query', e => {
-    const ids = orderedIds(payload(e), trashFilter)
-    if (ids) document.dispatchEvent(new CustomEvent('atlas-library-results', { detail: JSON.stringify(ids) }))
-  }, { signal })
-  root.dataset.noI18n = ''
-  app.mount(root)
-  send({ type: 'ready' })
+  panel.mount(root)
 }
 document.addEventListener('atlas-library-mount', mount, { signal })
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true, signal })

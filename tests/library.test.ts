@@ -122,6 +122,13 @@ test('команда фильтра синхронно меняет резуль
   ])
   await page.evaluate(() => window.atlasDispose())
   assert.deepEqual(await request(), [])
+  await page.evaluate(() => {
+    window.atlasDispose()
+    document.dispatchEvent(new Event('atlas-library-mount'))
+  })
+  assert.equal(await receive(page, state), false)
   await page.evaluate(pkg.js)
+  await page.evaluate(() => document.dispatchEvent(new Event('atlas-library-mount')))
   assert.deepEqual(await request(), [['old', 'oldHtml']])
+  assert.deepEqual(await page.evaluate(() => window.libraryCommands.slice(3)), [{ type: 'ready' }])
 })
